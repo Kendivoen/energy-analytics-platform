@@ -202,3 +202,116 @@ Key observations:
 - Wind lag features were the most influential predictors.
 - Previous-hour wind generation strongly improved forecast accuracy.
 - Wind forecasting achieved R² values above 0.99 after feature engineering.
+
+# Carbon Impact Analysis
+
+The project quantified the environmental benefits of renewable electricity generation by estimating the carbon emissions avoided through solar and wind power generation.
+
+## Key Sustainability Metrics
+
+| Metric | Value |
+|----------|----------:|
+| Total Renewable CO₂ Avoided | 385.7 Million Tonnes |
+| Solar Contribution | 28.3% |
+| Wind Contribution | 71.7% |
+| Study Period | January 2015 – September 2020 |
+
+## Carbon Impact Dashboard
+
+### Carbon Impact KPIs
+
+![Carbon Impact KPIs](docs/images/carbon_impact_kpis.JPG)
+
+### Annual Renewable Carbon Impact
+
+![Annual Carbon Impact](docs/images/carbon_impact_annual.JPG)
+
+### Seasonal Renewable Carbon Impact
+
+![Seasonal Carbon Impact](docs/images/carbon_impact_seasonal.JPG)
+
+### Monthly Renewable Carbon Impact
+
+![Monthly Carbon Impact](docs/images/carbon_impact_monthly.JPG)
+
+## Key Findings
+
+- Wind generation contributed the majority of avoided carbon emissions.
+- Renewable electricity generation avoided approximately 385.7 million tonnes of CO₂ during the study period.
+- Solar and wind generation exhibited complementary seasonal patterns.
+- Renewable generation expanded significantly between 2015 and 2020, increasing sustainability benefits over time.
+
+# Interactive Dashboard
+
+The project includes a multi-page Streamlit dashboard for exploring forecasting results and sustainability metrics.
+
+### Dashboard Pages
+
+- Home Dashboard
+- Forecasting Analytics
+- Carbon Impact Assessment
+- Project Insights
+
+### Project Insights
+
+![Project Insights](docs/images/project_insights_1.JPG)
+
+The dashboard enables users to:
+
+- Compare forecasting model performance
+- Explore renewable generation trends
+- Evaluate carbon impact metrics
+- Review project findings and insights
+
+# Future Enhancements
+
+Potential future developments include:
+
+- Electricity price forecasting
+- Long-term renewable generation forecasting
+- Scenario analysis for future energy systems
+- Interactive geospatial energy visualizations
+- Real-time energy data integration
+- Dashboard deployment on Streamlit Cloud
+
+# Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/Kendivoen/energy-analytics-platform.git
+
+cd energy-analytics-platform
+```
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Launch Dashboard
+
+```bash
+streamlit run app.py
+```
+
+# Author
+
+**Kelvin Nosakhare Eguavoen**
+
+PhD Researcher in Energy Research  
+Indian Institute of Science (IISc), Bangalore
+
+### Areas of Interest
+
+- Energy Analytics
+- Renewable Energy Systems
+- Sustainability Analytics
+- Machine Learning
+- Energy Transition
+- Data Science for Sustainability
+
+---
+
+If you found this project interesting, feel free to connect, provide feedback, or explore the repository.
