@@ -243,7 +243,7 @@ The project quantified the environmental benefits of renewable electricity gener
 
 # Interactive Dashboard
 
-The project includes a multi-page Streamlit dashboard for exploring forecasting results and sustainability metrics.
+The project includes a multi-page Streamlit dashboard that enables interactive exploration of forecasting results and sustainability metrics.
 
 ### Dashboard Pages
 
@@ -252,16 +252,15 @@ The project includes a multi-page Streamlit dashboard for exploring forecasting 
 - Carbon Impact Assessment
 - Project Insights
 
-### Project Insights
-
-![Project Insights](docs/images/project_insights_1.JPG)
-
-The dashboard enables users to:
+### Dashboard Capabilities
 
 - Compare forecasting model performance
 - Explore renewable generation trends
 - Evaluate carbon impact metrics
-- Review project findings and insights
+- Review project findings and analytical insights
+- Navigate results through an interactive web interface
+
+The dashboard was developed using Streamlit and serves as the final visualization layer of the energy analytics workflow.
 
 # Future Enhancements
 
