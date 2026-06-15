@@ -64,8 +64,12 @@ Dashboard Development
 
 ### Machine Learning
 
-- Scikit-Learn
+- Linear Regression
+- Random Forest
 - XGBoost
+- Scikit-Learn
+- Walk-Forward Validation
+- Feature Engineering
 
 ### Visualization
 
@@ -152,3 +156,49 @@ energy-analytics-platform/
 ├── src/
 └── tests/
 ```
+
+# Results and Key Findings
+
+## Forecasting Performance
+
+The final forecasting models achieved strong predictive performance across demand, solar generation, and wind generation forecasting tasks.
+
+| Forecasting Task | Selected Model | MAE | RMSE | R² |
+|-----------------|----------------|------:|------:|------:|
+| Electricity Demand | Reduced XGBoost | 503.91 | 673.69 | 0.9953 |
+| Solar Generation | Enhanced XGBoost | 517.84 | 964.22 | 0.9804 |
+| Wind Generation | Enhanced XGBoost | 786.76 | 1038.13 | 0.9902 |
+
+### Notable Observation
+
+For wind generation forecasting, the Enhanced Linear Regression model achieved the best overall performance (R² = 0.9903). However, Enhanced XGBoost was selected as the final dashboard model to maintain consistency across the forecasting framework.
+
+## Demand Forecasting
+
+![Demand Forecasting](docs/images/forecasting_demand.JPG)
+
+Key observations:
+
+- Feature engineering significantly improved forecasting performance.
+- Lag features and temporal features captured daily and weekly demand patterns.
+- Reduced XGBoost achieved the best overall balance between accuracy and model complexity.
+
+## Solar Generation Forecasting
+
+![Solar Forecasting](docs/images/forecasting_solar.JPG)
+
+Key observations:
+
+- Solar generation showed strong dependence on temporal and weather-related features.
+- Cloud cover, temperature, and seasonal effects influenced generation patterns.
+- Enhanced XGBoost delivered the best forecasting performance.
+
+## Wind Generation Forecasting
+
+![Wind Forecasting](docs/images/forecasting_wind.JPG)
+
+Key observations:
+
+- Wind lag features were the most influential predictors.
+- Previous-hour wind generation strongly improved forecast accuracy.
+- Wind forecasting achieved R² values above 0.99 after feature engineering.
