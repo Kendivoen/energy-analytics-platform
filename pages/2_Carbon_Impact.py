@@ -117,8 +117,14 @@ ax.plot(
 )
 
 ax.set_ylabel("CO₂ Avoided (tonnes)")
-ax.set_xlabel("Month")
+ax.set_xlabel("Year")
 ax.set_title("Monthly Renewable CO₂ Avoided")
-ax.tick_params(axis="x", rotation=45)
+
+# Show only yearly labels on x-axis
+tick_positions = list(range(0, len(monthly_carbon), 12))
+tick_labels = monthly_carbon["year_month"].iloc[tick_positions].str[:4]
+
+ax.set_xticks(tick_positions)
+ax.set_xticklabels(tick_labels)
 
 st.pyplot(fig)
