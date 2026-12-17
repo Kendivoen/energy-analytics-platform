@@ -57,19 +57,19 @@ with tab1:
     show_results(
         "Demand Forecasting",
         demand_results,
-        "Reduced XGBoost"
+        demand_results["Model"].iloc[-1]
     )
 
 with tab2:
     show_results(
         "Solar Generation Forecasting",
         solar_results,
-        "Enhanced XGBoost"
+        solar_results["Model"].iloc[-1]
     )
 
 with tab3:
     show_results(
         "Wind Generation Forecasting",
         wind_results,
-        "Enhanced XGBoost"
+        wind_results["Model"].iloc[-1]
     )
