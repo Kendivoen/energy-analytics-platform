@@ -1,4 +1,6 @@
-# ⚡ Energy Analytics Platform
+# Energy Analytics Platform
+
+**Live dashboard:** https://germany-energy-analytics-platform.streamlit.app/
 
 An end-to-end energy analytics project that combines machine learning forecasting, renewable energy analysis, sustainability assessment, and interactive dashboards to evaluate Germany's electricity system from 2015–2020.
 
@@ -6,13 +8,13 @@ The platform demonstrates a complete data science workflow, from data collection
 
 ## Key Features
 
-- 📈 Electricity Demand Forecasting
-- ☀️ Solar Generation Forecasting
-- 🌬️ Wind Generation Forecasting
-- 🌍 Carbon Impact Assessment
-- 🤖 Machine Learning Model Evaluation
-- 📊 Interactive Streamlit Dashboard
-- ♻️ Sustainability Analytics
+- Electricity Demand Forecasting
+- Solar Generation Forecasting
+- Wind Generation Forecasting
+- Carbon Impact Assessment
+- Machine Learning Model Evaluation
+- Interactive Streamlit Dashboard
+- Sustainability Analytics
 
 ## Dashboard Preview
 
@@ -151,21 +153,17 @@ energy-analytics-platform/
 │   ├── 1_Forecasting.py
 │   ├── 2_Carbon_Impact.py
 │   └── 3_Project_Insights.py
-│
-├── reports/
-├── src/
-└── tests/
 ```
 
 # Results and Key Findings
 
 ## Forecasting Performance
 
-The final forecasting models achieved strong predictive performance across demand, solar generation, and wind generation forecasting tasks.
+The final forecasting models achieved strong predictive performance across demand, solar generation, and wind generation forecasting tasks. All models are evaluated on a chronological 80/20 split.
 
 | Forecasting Task | Selected Model | MAE | RMSE | R² |
 |-----------------|----------------|------:|------:|------:|
-| Electricity Demand | Reduced XGBoost | 503.91 | 673.69 | 0.9953 |
+| Electricity Demand | Reduced XGBoost | 531.28 | 706.84 | 0.9948 |
 | Solar Generation | Enhanced XGBoost | 517.84 | 964.22 | 0.9804 |
 | Wind Generation | Enhanced XGBoost | 786.76 | 1038.13 | 0.9902 |
 
@@ -181,7 +179,15 @@ Key observations:
 
 - Feature engineering significantly improved forecasting performance.
 - Lag features and temporal features captured daily and weekly demand patterns.
-- Reduced XGBoost achieved the best overall balance between accuracy and model complexity.
+- Reduced XGBoost (20 inputs) was selected for its balance of accuracy and simplicity. The full XGBoost model (24 inputs) is marginally more accurate (MAE 515.32, R² 0.9951).
+- Walk-forward validation (test years 2018, 2019 and 2020) gave an average MAE of 517.74 and an average R² of 0.9947.
+
+### Forecast Setup
+
+- The target is hourly actual electricity load. The models are one-hour-ahead forecasts: the strongest input is the previous hour's actual load.
+- Weather and generation inputs are same-hour actual values, not forecasts, so the results describe a short-term nowcast rather than a day-ahead forecast.
+- A persistence baseline (predict the previous hour's load) reaches MAE 1,877.82 and R² 0.9374. The selected model reduces MAE by about 72% relative to it.
+- A feature computed from the target (renewable generation divided by actual load) is excluded from the demand models.
 
 ## Solar Generation Forecasting
 
@@ -271,7 +277,7 @@ Potential future developments include:
 - Scenario analysis for future energy systems
 - Interactive geospatial energy visualizations
 - Real-time energy data integration
-- Dashboard deployment on Streamlit Cloud
+- Day-ahead forecasting using weather forecasts instead of same-hour actuals
 
 # Installation
 

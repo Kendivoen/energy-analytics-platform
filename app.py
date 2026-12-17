@@ -33,7 +33,7 @@ col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
     "Demand Forecasting R²",
-    "0.9953"
+    "0.9948"
 )
 
 col2.metric(
