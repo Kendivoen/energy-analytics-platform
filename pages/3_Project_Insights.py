@@ -19,7 +19,7 @@ st.header("1. Feature Engineering Was Critical")
 st.markdown("""
 Across the forecasting workflows, feature engineering produced larger improvements than hyperparameter tuning.
 
-- Demand forecasting improved after feature selection.
+- Demand forecasting: feature selection gave a simpler model (20 inputs) at about 3% higher MAE than the full XGBoost.
 - Solar forecasting improved after adding richer temporal and weather-based features.
 - Wind forecasting improved dramatically after introducing wind-specific lag features.
 """)
