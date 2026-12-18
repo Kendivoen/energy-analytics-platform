@@ -59,18 +59,19 @@ fig, ax = plt.subplots(figsize=(9, 5))
 
 ax.bar(
     annual_carbon["year"].astype(str),
-    annual_carbon["solar_co2_avoided_tonnes"],
+    annual_carbon["solar_co2_avoided_tonnes"] / 1e6,
     label="Solar"
 )
 
 ax.bar(
     annual_carbon["year"].astype(str),
-    annual_carbon["wind_co2_avoided_tonnes"],
-    bottom=annual_carbon["solar_co2_avoided_tonnes"],
+    annual_carbon["wind_co2_avoided_tonnes"] / 1e6,
+    bottom=annual_carbon["solar_co2_avoided_tonnes"] / 1e6,
     label="Wind"
 )
 
-ax.set_ylabel("CO₂ Avoided (tonnes)")
+ax.set_xlabel("Year")
+ax.set_ylabel("CO₂ Avoided (million tonnes)")
 ax.set_title("Annual CO₂ Avoided by Solar and Wind Generation")
 ax.legend()
 
@@ -87,18 +88,19 @@ fig, ax = plt.subplots(figsize=(9, 5))
 
 ax.bar(
     seasonal_carbon["season"],
-    seasonal_carbon["solar_co2_avoided_tonnes"],
+    seasonal_carbon["solar_co2_avoided_tonnes"] / 1e6,
     label="Solar"
 )
 
 ax.bar(
     seasonal_carbon["season"],
-    seasonal_carbon["wind_co2_avoided_tonnes"],
-    bottom=seasonal_carbon["solar_co2_avoided_tonnes"],
+    seasonal_carbon["wind_co2_avoided_tonnes"] / 1e6,
+    bottom=seasonal_carbon["solar_co2_avoided_tonnes"] / 1e6,
     label="Wind"
 )
 
-ax.set_ylabel("CO₂ Avoided (tonnes)")
+ax.set_xlabel("Season")
+ax.set_ylabel("CO₂ Avoided (million tonnes)")
 ax.set_title("Seasonal CO₂ Avoided by Solar and Wind Generation")
 ax.legend()
 
@@ -113,11 +115,11 @@ fig, ax = plt.subplots(figsize=(12, 5))
 
 ax.plot(
     monthly_carbon["year_month"],
-    monthly_carbon["total_co2_avoided_tonnes"]
+    monthly_carbon["total_co2_avoided_tonnes"] / 1e6
 )
 
-ax.set_ylabel("CO₂ Avoided (tonnes)")
-ax.set_xlabel("Year")
+ax.set_ylabel("CO₂ Avoided (million tonnes)")
+ax.set_xlabel("Year (each point is one month)")
 ax.set_title("Monthly Renewable CO₂ Avoided")
 
 # Show only yearly labels on x-axis
