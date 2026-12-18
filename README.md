@@ -163,13 +163,34 @@ The final forecasting models achieved strong predictive performance across deman
 
 | Forecasting Task | Selected Model | MAE | RMSE | R² |
 |-----------------|----------------|------:|------:|------:|
-| Electricity Demand | XGBoost | 540.73 | 717.74 | 0.9947 |
-| Solar Generation | Enhanced XGBoost | 239.63 | 474.76 | 0.9964 |
-| Wind Generation | Enhanced XGBoost | 772.82 | 1068.92 | 0.9896 |
+| Electricity Demand | XGBoost | 525.61 | 701.52 | 0.9949 |
+| Solar Generation | Random Forest | 226.56 | 442.26 | 0.9969 |
+| Wind Generation | Linear Regression | 760.81 | 1044.28 | 0.9901 |
+
+The selected model is the one with the lowest MAE on the final one-hour-ahead inputs in the like-for-like comparison below. The differences between the three models are small, so this is a ranking within a close field, not a clear win.
 
 ### How to Read These Results
 
 All three are strict one-hour-ahead forecasts, evaluated on a chronological 80/20 split (the last 20% of the hours is the test set). They use only information known before the hour being predicted: calendar features, installed capacity, load history and, for solar and wind, the output of earlier hours. None uses weather or generation measured in the target hour. The strongest input in each model is the previous hour's value of the target, so the scores reflect short-term persistence, not day-ahead forecasting skill. Nowcast variants that add same-hour measurements are reported alongside in the demand, solar and wind notebooks (demand MAE 495.49, R² 0.9955; solar MAE 235.60, R² 0.9966; wind MAE 717.80, R² 0.9911).
+
+## Like-for-like Model Comparison
+
+`scripts/model_grid.py` tests Linear Regression, Random Forest and XGBoost on identical inputs, the same chronological 80/20 split and the same test period. Random Forest and XGBoost get the same tuning effort (6 random settings, 3-fold time-series cross-validation). The dashboard shows the full tables and charts; the results are in `data/dashboard/model_grid.csv`.
+
+MAE in MW on the final one-hour-ahead inputs:
+
+| Target | Linear Regression | Random Forest | XGBoost |
+|---|---|---|---|
+| Demand | 1244.15 | 526.23 | 525.61 |
+| Solar | 348.33 | 226.56 | 234.28 |
+| Wind | 760.81 | 775.10 | 768.55 |
+
+What this shows:
+
+- The inputs matter much more than the model. Solar MAE falls from about 1750 (calendar and capacity only) or about 900 (same-hour weather, no history) to about 230 when recent output and sun position are added. Wind MAE falls from about 7300 to about 770 when recent wind output is added.
+- Once the inputs are good, Random Forest and XGBoost perform almost the same, within about 4%, and the winner changes by target.
+- For wind, a plain Linear Regression matches the tree models, because the next hour is mostly the previous hour.
+- Adding same-hour measurements (nowcast) lowers MAE by about 6% for demand and 7% for wind with XGBoost, and does not help solar.
 
 ## Demand Forecasting
 
@@ -179,13 +200,13 @@ Key observations:
 
 - Feature engineering significantly improved forecasting performance.
 - Lag features and temporal features captured daily and weekly demand patterns.
-- XGBoost (one-hour-ahead) was selected as the final model. A nowcast version that adds the target hour's weather and solar and wind generation is only about 8% more accurate (MAE 495.49 vs 540.73), so most of the accuracy comes from load history.
+- XGBoost (one-hour-ahead) was selected as the final model. A nowcast version that adds the target hour's weather and solar and wind generation is only about 6% more accurate (MAE 491.95 vs 525.61), so most of the accuracy comes from load history.
 - Walk-forward validation (test years 2018, 2019 and 2020) gave an average MAE of 572.59 and an average R² of 0.9939.
 
 ### Forecast Setup
 
 - The target is hourly actual electricity load. The final model is a one-hour-ahead forecast: the strongest input is the previous hour's actual load. Inputs are load lags (1, 24, 168 hours), the mean of the previous 24 hours, calendar features and installed capacity.
-- A persistence baseline (predict the previous hour's load) reaches MAE 1,877.82 and R² 0.9374. The selected model reduces MAE by about 71% relative to it.
+- A persistence baseline (predict the previous hour's load) reaches MAE 1,877.82 and R² 0.9374. The selected model reduces MAE by about 72% relative to it.
 - Two data-leakage problems were found and fixed: `renewable_share_pct` (renewable generation divided by actual load) contains the target and is excluded, and the 24-hour rolling mean originally included the current hour's load, so it now covers only the previous 24 hours.
 - Weather and solar and wind generation of the target hour were used in earlier versions. They are now used only in a separate nowcast comparison.
 
@@ -196,11 +217,11 @@ Key observations:
 Key observations:
 
 - The final solar model is a strict one-hour-ahead forecast. It uses solar position (sun elevation computed from date, time and latitude), calendar variables and the solar output of the previous hours (1, 2, 24 and 168 hours back). It uses no weather or other measurements from the target hour.
-- Compared with the earlier model that used same-hour weather and a random split, the honest chronological result is: MAE 239.63, RMSE 474.76, R² 0.9964. Before the rework the notebook reported R² 0.9804 from a random split with same-hour weather inputs, which was too optimistic.
+- Compared with the earlier model that used same-hour weather and a random split, the honest chronological result is: MAE 226.56, RMSE 442.26, R² 0.9969 (Random Forest). Before the rework the notebook reported R² 0.9804 from a random split with same-hour weather inputs, which was too optimistic.
 - Previous-hour solar output is by far the strongest predictor (permutation importance).
-- A nowcast that adds the target hour's weather, load and wind generation improves MAE by only about 2% (235.60 vs 239.63).
+- A nowcast that adds the target hour's weather, load and wind generation does not improve the result (MAE 236.84 vs 234.28 for XGBoost, 232.94 vs 226.56 for Random Forest).
 - Day-ahead limitation: without recent output, solar R² is 0.888 with no weather information and 0.962 if the target hour's weather were known perfectly (an upper bound for what a weather forecast could add). A real day-ahead system would use archived numerical weather prediction forecasts, which is listed as future work.
-- Hyperparameter tuning with time-ordered cross-validation did not beat the original XGBoost settings.
+- Random Forest and XGBoost are within about 4% of each other when given the same inputs and tuning effort.
 
 ## Wind Generation Forecasting
 
@@ -210,9 +231,10 @@ Key observations:
 
 - Wind lag features were the most influential predictors.
 - Previous-hour wind generation strongly improved forecast accuracy.
-- Wind forecasting is a strict one-hour-ahead forecast and reached R² 0.9896 after wind lag features were added. Before the lag features, the models were barely better than the baseline (R² below 0.07).
+- Wind forecasting is a strict one-hour-ahead forecast and reached R² 0.9901 after wind lag features were added. With calendar and capacity inputs only, the best model reaches R² 0.23.
 - Without `wind_lag_1`, R² falls to about 0.72.
-- A nowcast that adds the target hour's weather, load and solar generation improves MAE by about 7% (717.80 vs 772.82).
+- A plain Linear Regression matches Random Forest and XGBoost on these inputs, so a simple model is enough.
+- A nowcast that adds the target hour's weather, load and solar generation improves MAE by about 7% with XGBoost (714.87 vs 768.55).
 
 # Carbon Impact Analysis
 

@@ -1,5 +1,5 @@
 Metric,Value
-Demand Forecasting R²,0.9947
-Solar Forecasting R²,0.9964
-Wind Forecasting R²,0.9896
+Demand Forecasting R²,0.9949
+Solar Forecasting R²,0.9969
+Wind Forecasting R²,0.9901
 Total CO₂ Avoided (tonnes),373216161.78000003
