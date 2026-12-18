@@ -163,13 +163,13 @@ The final forecasting models achieved strong predictive performance across deman
 
 | Forecasting Task | Selected Model | MAE | RMSE | R² |
 |-----------------|----------------|------:|------:|------:|
-| Electricity Demand | Reduced XGBoost | 531.28 | 706.84 | 0.9948 |
-| Solar Generation | Enhanced XGBoost | 517.84 | 964.22 | 0.9804 |
-| Wind Generation | Enhanced XGBoost | 786.76 | 1038.13 | 0.9902 |
+| Electricity Demand | XGBoost | 540.73 | 717.74 | 0.9947 |
+| Solar Generation | Enhanced XGBoost | 239.63 | 474.76 | 0.9964 |
+| Wind Generation | Enhanced XGBoost | 772.82 | 1068.92 | 0.9896 |
 
-### Notable Observation
+### How to Read These Results
 
-For wind generation forecasting, the Enhanced Linear Regression model achieved the best overall performance (R² = 0.9903). However, Enhanced XGBoost was selected as the final dashboard model to maintain consistency across the forecasting framework.
+All three are strict one-hour-ahead forecasts, evaluated on a chronological 80/20 split (the last 20% of the hours is the test set). They use only information known before the hour being predicted: calendar features, installed capacity, load history and, for solar and wind, the output of earlier hours. None uses weather or generation measured in the target hour. The strongest input in each model is the previous hour's value of the target, so the scores reflect short-term persistence, not day-ahead forecasting skill. Nowcast variants that add same-hour measurements are reported alongside in the demand, solar and wind notebooks (demand MAE 495.49, R² 0.9955; solar MAE 235.60, R² 0.9966; wind MAE 717.80, R² 0.9911).
 
 ## Demand Forecasting
 
@@ -179,15 +179,15 @@ Key observations:
 
 - Feature engineering significantly improved forecasting performance.
 - Lag features and temporal features captured daily and weekly demand patterns.
-- Reduced XGBoost (20 inputs) was selected for its balance of accuracy and simplicity. The full XGBoost model (24 inputs) is marginally more accurate (MAE 515.32, R² 0.9951).
-- Walk-forward validation (test years 2018, 2019 and 2020) gave an average MAE of 517.74 and an average R² of 0.9947.
+- XGBoost (one-hour-ahead) was selected as the final model. A nowcast version that adds the target hour's weather and solar and wind generation is only about 8% more accurate (MAE 495.49 vs 540.73), so most of the accuracy comes from load history.
+- Walk-forward validation (test years 2018, 2019 and 2020) gave an average MAE of 572.59 and an average R² of 0.9939.
 
 ### Forecast Setup
 
-- The target is hourly actual electricity load. The models are one-hour-ahead forecasts: the strongest input is the previous hour's actual load.
-- Weather and generation inputs are same-hour actual values, not forecasts, so the results describe a short-term nowcast rather than a day-ahead forecast.
-- A persistence baseline (predict the previous hour's load) reaches MAE 1,877.82 and R² 0.9374. The selected model reduces MAE by about 72% relative to it.
-- A feature computed from the target (renewable generation divided by actual load) is excluded from the demand models.
+- The target is hourly actual electricity load. The final model is a one-hour-ahead forecast: the strongest input is the previous hour's actual load. Inputs are load lags (1, 24, 168 hours), the mean of the previous 24 hours, calendar features and installed capacity.
+- A persistence baseline (predict the previous hour's load) reaches MAE 1,877.82 and R² 0.9374. The selected model reduces MAE by about 71% relative to it.
+- Two data-leakage problems were found and fixed: `renewable_share_pct` (renewable generation divided by actual load) contains the target and is excluded, and the 24-hour rolling mean originally included the current hour's load, so it now covers only the previous 24 hours.
+- Weather and solar and wind generation of the target hour were used in earlier versions. They are now used only in a separate nowcast comparison.
 
 ## Solar Generation Forecasting
 
@@ -195,9 +195,12 @@ Key observations:
 
 Key observations:
 
-- Solar generation showed strong dependence on temporal and weather-related features.
-- Cloud cover, temperature, and seasonal effects influenced generation patterns.
-- Enhanced XGBoost delivered the best forecasting performance.
+- The final solar model is a strict one-hour-ahead forecast. It uses solar position (sun elevation computed from date, time and latitude), calendar variables and the solar output of the previous hours (1, 2, 24 and 168 hours back). It uses no weather or other measurements from the target hour.
+- Compared with the earlier model that used same-hour weather and a random split, the honest chronological result is: MAE 239.63, RMSE 474.76, R² 0.9964. Before the rework the notebook reported R² 0.9804 from a random split with same-hour weather inputs, which was too optimistic.
+- Previous-hour solar output is by far the strongest predictor (permutation importance).
+- A nowcast that adds the target hour's weather, load and wind generation improves MAE by only about 2% (235.60 vs 239.63).
+- Day-ahead limitation: without recent output, solar R² is 0.888 with no weather information and 0.962 if the target hour's weather were known perfectly (an upper bound for what a weather forecast could add). A real day-ahead system would use archived numerical weather prediction forecasts, which is listed as future work.
+- Hyperparameter tuning with time-ordered cross-validation did not beat the original XGBoost settings.
 
 ## Wind Generation Forecasting
 
@@ -207,7 +210,9 @@ Key observations:
 
 - Wind lag features were the most influential predictors.
 - Previous-hour wind generation strongly improved forecast accuracy.
-- Wind forecasting achieved R² values above 0.99 after feature engineering.
+- Wind forecasting is a strict one-hour-ahead forecast and reached R² 0.9896 after wind lag features were added. Before the lag features, the models were barely better than the baseline (R² below 0.07).
+- Without `wind_lag_1`, R² falls to about 0.72.
+- A nowcast that adds the target hour's weather, load and solar generation improves MAE by about 7% (717.80 vs 772.82).
 
 # Carbon Impact Analysis
 
@@ -217,10 +222,14 @@ The project quantified the environmental benefits of renewable electricity gener
 
 | Metric | Value |
 |----------|----------:|
-| Total Renewable CO₂ Avoided | 385.7 Million Tonnes |
+| Total Renewable CO₂ Avoided (estimate) | 373.2 Million Tonnes |
 | Solar Contribution | 28.3% |
 | Wind Contribution | 71.7% |
 | Study Period | January 2015 – September 2020 |
+
+### Method and Limitations
+
+Avoided emissions are estimated as hourly solar and wind generation (MWh) multiplied by the average CO₂ emission factor of the German electricity mix for that year, from the German Environment Agency (Umweltbundesamt): 529, 524, 490, 473, 409 and 365 kg CO₂/MWh for 2015 to 2020 (UBA, Climate Change 16/2026, Tabelle 2). A single constant factor would overstate the later years because the grid became less carbon-intensive. The figure is an estimate. It assumes each MWh of renewable electricity displaces electricity at the average grid intensity, whereas the true effect depends on which plants (mostly coal and gas) are displaced hour by hour. Using the lowest or highest yearly factor for all years would give about 296 or 430 million tonnes.
 
 ## Carbon Impact Dashboard
 
@@ -243,9 +252,9 @@ The project quantified the environmental benefits of renewable electricity gener
 ## Key Findings
 
 - Wind generation contributed the majority of avoided carbon emissions.
-- Renewable electricity generation avoided approximately 385.7 million tonnes of CO₂ during the study period.
+- Renewable electricity generation avoided an estimated 373.2 million tonnes of CO₂ during the study period (plausible range about 296 to 430 million tonnes depending on the emission factor assumed).
 - Solar and wind generation exhibited complementary seasonal patterns.
-- Renewable generation expanded significantly between 2015 and 2020, increasing sustainability benefits over time.
+- Annual avoided emissions rose from 59.2 million tonnes in 2015 to 70.9 million tonnes in 2018, then fell slightly in 2019 as the German grid became less carbon-intensive. 2020 covers only January to September.
 
 # Interactive Dashboard
 

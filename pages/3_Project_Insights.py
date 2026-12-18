@@ -19,8 +19,8 @@ st.header("1. Feature Engineering Was Critical")
 st.markdown("""
 Across the forecasting workflows, feature engineering produced larger improvements than hyperparameter tuning.
 
-- Demand forecasting: feature selection gave a simpler model (20 inputs) at about 3% higher MAE than the full XGBoost.
-- Solar forecasting improved after adding richer temporal and weather-based features.
+- Demand forecasting: a one-hour-ahead model using load history and calendar features is within about 8% of a nowcast that also uses same-hour weather and generation.
+- Solar forecasting improved most after adding solar position and the solar output of previous hours (MAE from about 1,000 to 240).
 - Wind forecasting improved dramatically after introducing wind-specific lag features.
 """)
 
@@ -33,11 +33,10 @@ with col1:
     st.markdown("""
     Solar generation was mainly driven by:
     
+    - Previous-hour solar output
     - Hour of day
-    - Seasonal patterns
-    - Temperature
-    - Humidity
-    - Cloud cover
+    - Output at the same hour on previous days
+    - Sun elevation (solar position)
     """)
 
 with col2:
@@ -47,8 +46,8 @@ with col2:
     
     - Previous-hour wind generation
     - Wind rolling averages
-    - Wind speed
-    - Seasonal patterns
+    - Wind output 24 hours earlier
+    - Calendar features
     """)
 
 st.header("3. Wind Delivered the Majority of Carbon Benefits")

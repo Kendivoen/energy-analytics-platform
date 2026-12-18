@@ -1,6 +1,6 @@
 Model,MAE,RMSE,R2
 Baseline,1877.82,2461.99,0.9374
-Linear Regression,1168.92,1495.37,0.9769
-Random Forest,536.53,734.96,0.9944
-XGBoost,515.32,689.29,0.9951
-Reduced XGBoost,531.28,706.84,0.9948
+Linear Regression,1238.54,1605.17,0.9734
+Random Forest,553.47,758.33,0.9941
+Nowcast XGBoost,495.49,663.46,0.9955
+XGBoost,540.73,717.74,0.9947
