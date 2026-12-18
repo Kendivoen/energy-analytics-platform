@@ -32,6 +32,14 @@ ORDER = [
 ]
 MODELS = ["Linear Regression", "Random Forest", "XGBoost"]
 
+# Short names for tables and charts (full descriptions are in the expander at the bottom)
+SHORT = {
+    ORDER[0]: "Calendar and capacity only",
+    ORDER[1]: "Same-hour inputs, no history",
+    FINAL: "One-hour-ahead (final)",
+    NOWCAST: "Nowcast",
+}
+
 INPUT_TEXT = {
     "Calendar and capacity only (no history, no same-hour)":
         "time of day, season and installed capacity only",
@@ -61,6 +69,8 @@ def show_target(target):
 
     mae = sub.pivot(index="Model", columns="Feature set", values="MAE").loc[MODELS, sets]
     r2 = sub.pivot(index="Model", columns="Feature set", values="R²").loc[MODELS, sets]
+    mae.columns = [SHORT[c] for c in sets]
+    r2.columns = [SHORT[c] for c in sets]
 
     st.subheader(f"{target}: test error (MAE, lower is better)")
     st.dataframe(mae.style.format("{:,.1f}").highlight_min(axis=0, color="#d4edda"),
@@ -70,15 +80,19 @@ def show_target(target):
     st.dataframe(r2.style.format("{:.4f}").highlight_max(axis=0, color="#d4edda"),
                  use_container_width=True)
 
-    fig, ax = plt.subplots(figsize=(9, 4))
-    width = 0.25
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    width = 0.27
     positions = range(len(sets))
     for k, model in enumerate(MODELS):
-        ax.bar([p + (k - 1) * width for p in positions], mae.loc[model], width, label=model)
+        bars = ax.bar([p + (k - 1) * width for p in positions], mae.loc[model], width, label=model)
+        ax.bar_label(bars, labels=[f"{v:,.0f}" for v in mae.loc[model]], fontsize=7, padding=2)
     ax.set_xticks(list(positions))
-    ax.set_xticklabels([s.replace(" (", "\n(") for s in sets], fontsize=8)
+    ax.set_xticklabels([SHORT[c].replace(" (", "\n(").replace(" only", "\nonly").replace(", no", ",\nno")
+                        for c in sets], fontsize=9)
+    ax.set_xlabel("Input set")
     ax.set_ylabel("MAE (MW)")
     ax.set_title(f"{target}: MAE by input set and model")
+    ax.set_ylim(0, mae.values.max() * 1.12)
     ax.legend()
     st.pyplot(fig)
 
