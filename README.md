@@ -20,7 +20,7 @@ The platform demonstrates a complete data science workflow, from data collection
 
 ### Home Dashboard
 
-![Dashboard Home](docs/images/dashboard_home.JPG)
+![Dashboard Home](docs/images/dashboard_home.png)
 
 ## Project Objectives
 
@@ -194,7 +194,9 @@ What this shows:
 
 ## Demand Forecasting
 
-![Demand Forecasting](docs/images/forecasting_demand.JPG)
+![Demand model comparison tables](docs/images/forecasting_demand_tables.png)
+
+![Demand model comparison chart](docs/images/forecasting_demand_chart.png)
 
 Key observations:
 
@@ -212,7 +214,9 @@ Key observations:
 
 ## Solar Generation Forecasting
 
-![Solar Forecasting](docs/images/forecasting_solar.JPG)
+![Solar model comparison tables](docs/images/forecasting_solar_tables.png)
+
+![Solar model comparison chart](docs/images/forecasting_solar_chart.png)
 
 Key observations:
 
@@ -225,7 +229,9 @@ Key observations:
 
 ## Wind Generation Forecasting
 
-![Wind Forecasting](docs/images/forecasting_wind.JPG)
+![Wind model comparison tables](docs/images/forecasting_wind_tables.png)
+
+![Wind model comparison chart](docs/images/forecasting_wind_chart.png)
 
 Key observations:
 
@@ -257,19 +263,19 @@ Avoided emissions are estimated as hourly solar and wind generation (MWh) multip
 
 ### Carbon Impact KPIs
 
-![Carbon Impact KPIs](docs/images/carbon_impact_kpis.JPG)
+![Carbon Impact KPIs](docs/images/carbon_impact_kpis.png)
 
 ### Annual Renewable Carbon Impact
 
-![Annual Carbon Impact](docs/images/carbon_impact_annual.JPG)
+![Annual Carbon Impact](docs/images/carbon_impact_annual.png)
 
 ### Seasonal Renewable Carbon Impact
 
-![Seasonal Carbon Impact](docs/images/carbon_impact_seasonal.JPG)
+![Seasonal Carbon Impact](docs/images/carbon_impact_seasonal.png)
 
 ### Monthly Renewable Carbon Impact
 
-![Monthly Carbon Impact](docs/images/carbon_impact_monthly.JPG)
+![Monthly Carbon Impact](docs/images/carbon_impact_monthly.png)
 
 ## Key Findings
 
@@ -288,6 +294,16 @@ The project includes a multi-page Streamlit dashboard that enables interactive e
 - Forecasting Analytics
 - Carbon Impact Assessment
 - Project Insights
+
+### Project Insights Page
+
+![Feature engineering](docs/images/project_insights_1_feature_engineering.png)
+
+![Solar and wind behave differently](docs/images/project_insights_2_solar_vs_wind.png)
+
+![Carbon benefits and seasonal patterns](docs/images/project_insights_3_carbon_and_seasons.png)
+
+![Project outcome](docs/images/project_insights_4_outcome.png)
 
 ### Dashboard Capabilities
 
