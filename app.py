@@ -35,23 +35,24 @@ kpi = dict(zip(summary["Metric"], summary["Value"]))
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
-    "Demand Forecasting R²",
+    "Demand R²",
     f"{kpi['Demand Forecasting R²']:.4f}"
 )
 
 col2.metric(
-    "Solar Forecasting R²",
+    "Solar R²",
     f"{kpi['Solar Forecasting R²']:.4f}"
 )
 
 col3.metric(
-    "Wind Forecasting R²",
+    "Wind R²",
     f"{kpi['Wind Forecasting R²']:.4f}"
 )
 
 col4.metric(
     "CO₂ Avoided",
-    f"{kpi['Total CO₂ Avoided (tonnes)'] / 1e6:.1f}M tonnes"
+    f"{kpi['Total CO₂ Avoided (tonnes)'] / 1e6:.1f} Mt",
+    help="Estimated CO₂ avoided by solar and wind, in million tonnes (Mt), January 2015 to September 2020"
 )
 
 st.divider()
